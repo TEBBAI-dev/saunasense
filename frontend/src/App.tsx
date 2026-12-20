@@ -35,7 +35,8 @@ const colors = {
 // --- Firebase Config ---
 const firebaseConfig = {
 
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  // Without a key the app still runs, sessions are just not saved between visits
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'no-key',
 
   authDomain: "sauna-senseai.firebaseapp.com",
 
@@ -212,10 +213,8 @@ export default function App() {
   await signInAnonymously(auth);
 } catch (error) {
   console.error("Auth Error: ", error);
-  if (auth.currentUser === null) {
-    // Try one more time if it failed
-    await signInAnonymously(auth);
-  }
+  // Carry on without saved data instead of loading forever
+  setIsLoading(false);
 }
     };
     
